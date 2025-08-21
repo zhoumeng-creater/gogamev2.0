@@ -1,0 +1,71 @@
+{
+  "app_title": "Go Game",
+  "current_player": "Current Player",
+  "black": "Black",
+  "white": "White",
+  "black_stones": "Black Stones",
+  "white_stones": "White Stones",
+  "game_status": {
+    "current_black": "Current Player: Black",
+    "current_white": "Current Player: White",
+    "black_wins": "Black Wins!",
+    "white_wins": "White Wins!",
+    "game_over": "Game Over! {winner} wins!"
+  },
+  "buttons": {
+    "new_game": "New Game",
+    "reset_game": "Reset Game",
+    "save_game": "Save Game",
+    "load_game": "Load Game",
+    "undo_move": "Undo",
+    "redo_move": "Redo",
+    "adjust_size": "Board Size",
+    "toggle_ai": "Toggle AI",
+    "settings": "Settings",
+    "exit": "Exit"
+  },
+  "ai": {
+    "status": "AI Status",
+    "level": "AI Level",
+    "random": "Random",
+    "basic": "Basic",
+    "advanced": "Advanced",
+    "enabled_black": "Black AI: ON",
+    "disabled_black": "Black AI: OFF",
+    "enabled_white": "White AI: ON",
+    "disabled_white": "White AI: OFF"
+  },
+  "board": {
+    "size_9": "9x9 Board",
+    "size_13": "13x13 Board",
+    "size_19": "19x19 Board",
+    "choose_size": "Choose Board Size"
+  },
+  "messages": {
+    "invalid_move": "Invalid Move!",
+    "ko_rule": "Ko Rule Violation!",
+    "suicide": "Suicidal Move!",
+    "no_undo": "Cannot Undo!",
+    "no_redo": "Cannot Redo!",
+    "save_success": "Save Successful!",
+    "save_failed": "Save Failed!",
+    "load_success": "Load Successful!",
+    "load_failed": "Load Failed!",
+    "confirm_reset": "Are you sure you want to reset?",
+    "confirm_new": "Start a new game? Current progress will be lost.",
+    "confirm_exit": "Are you sure you want to exit?"
+  },
+  "score": {
+    "black_territory": "Black Territory",
+    "white_territory": "White Territory",
+    "captured_by_black": "Captured by Black",
+    "captured_by_white": "Captured by White",
+    "final_score": "Final Score"
+  },
+  "file": {
+    "save_dialog_title": "Save Game",
+    "load_dialog_title": "Load Game",
+    "file_types": "Game Files",
+    "all_files": "All Files"
+  }
+}

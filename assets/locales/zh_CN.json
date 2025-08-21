@@ -1,0 +1,71 @@
+{
+  "app_title": "围棋游戏",
+  "current_player": "当前玩家",
+  "black": "黑棋",
+  "white": "白棋",
+  "black_stones": "黑棋",
+  "white_stones": "白棋",
+  "game_status": {
+    "current_black": "当前玩家: 黑棋",
+    "current_white": "当前玩家: 白棋",
+    "black_wins": "黑棋胜利！",
+    "white_wins": "白棋胜利！",
+    "game_over": "游戏结束！{winner}胜利！"
+  },
+  "buttons": {
+    "new_game": "新建对局",
+    "reset_game": "重新开始",
+    "save_game": "保存棋谱",
+    "load_game": "加载棋谱",
+    "undo_move": "悔棋",
+    "redo_move": "重做",
+    "adjust_size": "调整棋盘尺寸",
+    "toggle_ai": "切换AI",
+    "settings": "设置",
+    "exit": "退出"
+  },
+  "ai": {
+    "status": "AI状态",
+    "level": "AI难度",
+    "random": "随机",
+    "basic": "基础",
+    "advanced": "高级",
+    "enabled_black": "黑棋AI: 开启",
+    "disabled_black": "黑棋AI: 关闭",
+    "enabled_white": "白棋AI: 开启",
+    "disabled_white": "白棋AI: 关闭"
+  },
+  "board": {
+    "size_9": "9路棋盘",
+    "size_13": "13路棋盘",
+    "size_19": "19路棋盘",
+    "choose_size": "选择棋盘大小"
+  },
+  "messages": {
+    "invalid_move": "无效的移动！",
+    "ko_rule": "打劫禁手！",
+    "suicide": "自杀禁手！",
+    "no_undo": "无法悔棋！",
+    "no_redo": "无法重做！",
+    "save_success": "保存成功！",
+    "save_failed": "保存失败！",
+    "load_success": "加载成功！",
+    "load_failed": "加载失败！",
+    "confirm_reset": "确定要重新开始吗？",
+    "confirm_new": "确定要开始新对局吗？当前进度将丢失。",
+    "confirm_exit": "确定要退出吗？"
+  },
+  "score": {
+    "black_territory": "黑棋领地",
+    "white_territory": "白棋领地",
+    "captured_by_black": "黑棋吃子",
+    "captured_by_white": "白棋吃子",
+    "final_score": "最终得分"
+  },
+  "file": {
+    "save_dialog_title": "保存棋谱",
+    "load_dialog_title": "加载棋谱",
+    "file_types": "棋谱文件",
+    "all_files": "所有文件"
+  }
+}
