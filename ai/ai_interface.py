@@ -6,7 +6,7 @@ from typing import Tuple, Optional
 from models.board import Board
 from models.stone import StoneColor
 
-class AIPlayer(ABC):
+class AIInterface(ABC):
     """AI玩家抽象基类"""
     
     def __init__(self, color: StoneColor, level: str = "basic"):

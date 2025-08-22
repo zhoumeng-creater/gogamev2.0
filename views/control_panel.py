@@ -10,8 +10,9 @@ import config
 class ControlPanel:
     """控制面板组件"""
     
-    def __init__(self, parent):
+    def __init__(self, parent, controller):
         self.parent = parent
+        self.controller = controller
         self.callbacks = {}
         
         # 创建主框架

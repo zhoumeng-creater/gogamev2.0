@@ -10,9 +10,10 @@ import config
 class BoardCanvas:
     """棋盘画布组件"""
     
-    def __init__(self, parent, board_size: int = 19, 
+    def __init__(self, parent, controller, board_size: int = 19, 
                  on_click: Optional[Callable] = None):
         self.parent = parent
+        self.controller = controller
         self.board_size = board_size
         self.cell_size = config.CELL_SIZES.get(board_size, 30)
         self.on_click = on_click
@@ -20,13 +21,18 @@ class BoardCanvas:
         # 创建画布
         self.canvas = tk.Canvas(
             parent,
+            width=self.board_size * self.cell_size + self.cell_size,
+            height=self.board_size * self.cell_size + self.cell_size,
             bg=config.COLORS['board_bg'],
             highlightthickness=0
         )
         
         # 绑定点击事件
         self.canvas.bind("<Button-1>", self._handle_click)
-        
+
+        # 当前鼠标位置的提示
+        self.hover_stone = None
+               
         # 石子标签字典
         self.stone_tags = {}
         

@@ -2,12 +2,12 @@
 高级AI - 使用更复杂的策略和评估
 """
 from typing import Tuple, Optional, Set
-from ai.ai_interface import AIPlayer
+from .ai_interface import AIInterface
 from models.board import Board
 from models.stone import StoneColor
 import random
 
-class AdvancedAI(AIPlayer):
+class AdvancedAI(AIInterface):
     """高级AI实现"""
     
     def get_move(self, board: Board, valid_moves: list) -> Optional[Tuple[int, int]]:

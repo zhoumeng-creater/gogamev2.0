@@ -3,10 +3,10 @@
 """
 import random
 from typing import Tuple, Optional
-from ai.ai_interface import AIPlayer
+from ai.ai_interface import AIInterface
 from models.board import Board
 
-class RandomAI(AIPlayer):
+class RandomAI(AIInterface):
     """随机AI实现"""
     
     def get_move(self, board: Board, valid_moves: list) -> Optional[Tuple[int, int]]:

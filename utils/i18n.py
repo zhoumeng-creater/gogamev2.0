@@ -9,8 +9,8 @@ import config
 class I18n:
     """国际化管理器"""
     
-    def __init__(self):
-        self.current_language = config.DEFAULT_LANGUAGE
+    def __init__(self, language=None):
+        self.current_language = language or config.DEFAULT_LANGUAGE
         self.translations: Dict[str, dict] = {}
         self.load_translations()
     

@@ -2,12 +2,12 @@
 基础AI - 基于简单策略选择移动
 """
 from typing import Tuple, Optional, List
-from ai.ai_interface import AIPlayer
+from ai.ai_interface import AIInterface
 from models.board import Board
 from models.stone import StoneColor
 import random
 
-class BasicAI(AIPlayer):
+class BasicAI(AIInterface):
     """基础AI实现"""
     
     def get_move(self, board: Board, valid_moves: list) -> Optional[Tuple[int, int]]:

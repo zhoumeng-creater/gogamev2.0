@@ -460,3 +460,44 @@ class GameController:
     def get_current_player_color(self):
         """获取当前玩家颜色"""
         return 'black' if self.game_engine.current_player == StoneColor.BLACK else 'white'
+
+    def export_sgf(self):
+        """导出SGF格式"""
+        self.save_game()  # 暂时使用普通保存
+    
+    def import_sgf(self):
+        """导入SGF格式"""
+        self.load_game()  # 暂时使用普通加载
+    
+    def toggle_analysis_mode(self):
+        """切换分析模式"""
+        # 暂时未实现
+        self.show_message("分析模式尚未实现", "info")
+    
+    def show_ai_settings(self):
+        """显示AI设置"""
+        # 使用现有的设置对话框
+        self.show_settings()
+    
+    def get_ai_hint(self):
+        """获取AI提示"""
+        if self.ai_thinking:
+            return
+        
+        # 创建临时AI来获取建议
+        temp_ai = self.create_ai(self.game_engine.current_player)
+        if temp_ai:
+            move = temp_ai.get_move(self.game_engine.board, self.game_engine)
+            if move:
+                x, y = move
+                # 在棋盘上显示提示
+                self.main_window.board_canvas.show_hover_stone(x, y)
+                self.show_message(f"建议落子位置: ({x}, {y})", "info")
+        else:
+            self.show_message("请先设置AI难度", "info")
+    
+    def analyze_position(self):
+        """分析当前局面"""
+        black_score, white_score = self.game_engine.calculate_territory()
+        message = f"当前局势分析：\n黑棋领地: {black_score}\n白棋领地: {white_score}"
+        self.show_message(message, "info")
