@@ -17,8 +17,8 @@ class GameController:
         
         # 初始化模型
         self.board_size = DEFAULT_BOARD_SIZE
-        self.game_engine = GameEngine(self.board_size)
-        self.game_state = GameState()
+        self.game_state = GameState(self.board_size)
+        self.game_engine = self.game_state.engine 
         
         # 初始化工具
         self.sound_manager = SoundManager()
@@ -63,8 +63,8 @@ class GameController:
             self.sound_manager.play('place_stone')
         
         # 更新游戏状态
-        board_copy = self.game_engine.board.copy()
-        self.game_state.add_move(x, y, self.game_engine.current_player, board_copy, captured)
+        # board_copy = self.game_engine.board.copy()
+        # self.game_state.add_move(x, y, self.game_engine.current_player, board_copy, captured)
         
         # 绘制棋子
         color = 'black' if self.game_engine.current_player == StoneColor.BLACK else 'white'
@@ -127,7 +127,8 @@ class GameController:
         self.main_window.control_panel.update_current_player(current)
         
         # 更新棋子计数
-        black_count, white_count = self.game_engine.board.count_stones()
+        black_count = self.game_engine.board.count_stones(StoneColor.BLACK)
+        white_count = self.game_engine.board.count_stones(StoneColor.WHITE)
         self.main_window.control_panel.update_stone_count(black_count, white_count)
         
         # 更新AI状态
@@ -137,17 +138,17 @@ class GameController:
         )
         
         # 更新步数
-        self.main_window.update_move_count(len(self.game_state.moves_history))
+        self.main_window.update_move_count(len(self.game_state.history))
 
     def new_game(self):
         """新建游戏"""
-        if self.game_state.moves_history:
+        if self.game_state.history:
             if not messagebox.askyesno("确认", "开始新游戏？当前进度将丢失。"):
                 return
         
         # 重置游戏
         self.game_engine = GameEngine(self.board_size)
-        self.game_state.clear()
+        self.game_state.reset()
         
         # 清空棋盘
         self.main_window.board_canvas.clear_board()
@@ -216,12 +217,12 @@ class GameController:
         self.update_display()
         
         # 记录虚手
-        self.game_state.add_move(-1, -1, self.game_engine.current_player, 
-                                self.game_engine.board.copy(), [])
+        # self.game_state.add_move(-1, -1, self.game_engine.current_player, 
+        #                         self.game_engine.board.copy(), [])
         
         # 检查是否连续虚手（游戏结束）
-        if len(self.game_state.moves_history) >= 2:
-            last_two = self.game_state.moves_history[-2:]
+        if len(self.game_state.history) >= 2:
+            last_two = self.game_state.history[-2:]
             if all(move[0] == -1 for move in last_two):
                 self.handle_game_over()
                 return
@@ -252,7 +253,7 @@ class GameController:
             # 重置游戏
             self.board_size = board_size
             self.game_engine = GameEngine(board_size)
-            self.game_state.clear()
+            self.game_state.reset()
             
             # 更新棋盘大小
             self.main_window.board_canvas.update_size(board_size)
@@ -418,7 +419,7 @@ class GameController:
 
     def on_closing(self):
         """窗口关闭事件"""
-        if self.game_state.moves_history:
+        if self.game_state.history:
             if not messagebox.askyesno("确认", "确定要退出吗？未保存的进度将丢失。"):
                 return
         
