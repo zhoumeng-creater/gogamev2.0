@@ -217,3 +217,25 @@ class BoardCanvas:
     def grid(self, **kwargs):
         """网格布局"""
         self.canvas.grid(**kwargs)
+        
+    def toggle_coordinates(self):
+        """切换坐标显示"""
+        # 添加坐标显示的切换逻辑
+        self.show_coordinates = not getattr(self, 'show_coordinates', False)
+        self.draw_board()
+
+    def toggle_last_move_marker(self):
+        """切换最后一手标记显示"""
+        self.show_last_move = not getattr(self, 'show_last_move', False)
+        self.draw_board()
+
+    def clear_board(self):
+        """清空棋盘（只清除棋子，保留网格）"""
+        self.canvas.delete("stone")
+        self.canvas.delete("highlight")
+        self.stone_tags.clear()
+
+    def redraw_all_stones(self):
+        """重绘所有棋子"""
+        # 用于切换棋子样式时重绘
+        pass

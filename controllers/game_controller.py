@@ -390,24 +390,25 @@ class GameController:
 
     def show_rules(self):
         """显示游戏规则"""
-    rules = """围棋规则：
+        rules = """围棋规则：
 
-            黑先白后，交替落子
-            棋子下在交叉点上
-            棋子的气为其上下左右的空点
-            无气的棋子会被提取
-            禁止自杀（除非能吃对方子）
-            打劫规则：不能立即提回
-            终局时，占地多者胜
+                黑先白后，交替落子
+                棋子下在交叉点上
+                棋子的气为其上下左右的空点
+                无气的棋子会被提取
+                禁止自杀（除非能吃对方子）
+                打劫规则：不能立即提回
+                终局时，占地多者胜
 
-            快捷键：
-            Ctrl+N - 新游戏
-            Ctrl+S - 保存
-            Ctrl+O - 加载
-            Ctrl+Z - 悔棋
-            Ctrl+Y - 重做
-            """
-    messagebox.showinfo("游戏规则", rules)
+                快捷键：
+                Ctrl+N - 新游戏
+                Ctrl+S - 保存
+                Ctrl+O - 加载
+                Ctrl+Z - 悔棋
+                Ctrl+Y - 重做
+                """
+        messagebox.showinfo("游戏规则", rules)
+    
     def show_message(self, message, msg_type="info"):
         """显示消息"""
         if msg_type == "info":
