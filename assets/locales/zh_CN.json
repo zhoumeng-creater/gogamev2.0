@@ -53,7 +53,25 @@
     "load_failed": "加载失败！",
     "confirm_reset": "确定要重新开始吗？",
     "confirm_new": "确定要开始新对局吗？当前进度将丢失。",
-    "confirm_exit": "确定要退出吗？"
+    "confirm_exit": "确定要退出吗？",
+    "invalid_position": "无效的位置！",
+    "position_occupied": "该位置已有棋子！",
+    "confirm_resign": "{player}要认输吗？",
+    "ai_hint": "建议落子位置: ({x}, {y})"
+  },
+  "confirm": "确认",
+  "info": "提示",
+  "warning": "警告", 
+  "error": "错误",
+  "draw": "平局",
+  "analysis": {
+    "title": "局面分析",
+    "advantage": "优势方",
+    "best_move": "最佳落子"
+  },
+  "rules": {
+    "title": "游戏规则",
+    "content": "围棋规则：\n\n1. 黑先白后，交替落子\n2. 棋子下在交叉点上\n3. 棋子的气为其上下左右的空点\n4. 无气的棋子会被提取\n5. 禁止自杀（除非能吃对方子）\n6. 打劫规则：不能立即提回\n7. 终局时，占地多者胜"
   },
   "score": {
     "black_territory": "黑棋领地",

@@ -3,5 +3,10 @@ from .main_window import MainWindow
 from .board_canvas import BoardCanvas
 from .control_panel import ControlPanel
 from .dialogs import SettingsDialog, AboutDialog
+from .stone_render import StoneRenderer, StoneStyle
 
-all = ['MainWindow', 'BoardCanvas', 'ControlPanel', 'SettingsDialog', 'AboutDialog']
+__all__ = [
+    'MainWindow', 'BoardCanvas', 'ControlPanel', 
+    'SettingsDialog', 'AboutDialog',
+    'StoneRenderer', 'StoneStyle'
+]
