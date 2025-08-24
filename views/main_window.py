@@ -123,7 +123,7 @@ class MainWindow:
         menubar.add_cascade(label="AI", menu=ai_menu)
         ai_menu.add_command(
             label="AI设置",
-            command=self.controller.show_ai_settings
+            command=self.controller.show_settings
         )
         ai_menu.add_separator()
         ai_menu.add_command(

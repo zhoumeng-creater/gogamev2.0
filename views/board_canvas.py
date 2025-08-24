@@ -19,7 +19,15 @@ class BoardCanvas:
         self.board_size = board_size
         self.cell_size = config.CELL_SIZES.get(board_size, 30)
         self.on_click = on_click
-
+        # 创建画布
+        self.canvas = tk.Canvas(
+            parent,
+            width=self.board_size * self.cell_size + self.cell_size,
+            height=self.board_size * self.cell_size + self.cell_size,
+            bg=config.COLORS['board_bg'],
+            highlightthickness=0
+        )
+        
         # 初始化渲染器和动画管理器
         self.stone_render = StoneRenderer(self.canvas)
         self.animation_manager = AnimationManager(self.canvas)
@@ -36,15 +44,6 @@ class BoardCanvas:
         # 悬停预览相关
         self.hover_pos = None
         self.hover_preview_enabled = True
-
-        # 创建画布
-        self.canvas = tk.Canvas(
-            parent,
-            width=self.board_size * self.cell_size + self.cell_size,
-            height=self.board_size * self.cell_size + self.cell_size,
-            bg=config.COLORS['board_bg'],
-            highlightthickness=0
-        )
         
         # 绑定点击事件
         self.canvas.bind("<Button-1>", self._handle_click)

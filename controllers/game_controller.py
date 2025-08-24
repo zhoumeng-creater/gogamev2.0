@@ -41,6 +41,8 @@ class GameController:
         # 初始化SGF处理器
         self.sgf_handler = SGFHandler()
 
+        self.analysis_mode = False
+
         # 注册事件监听
         self._register_events()
         
@@ -539,3 +541,33 @@ class GameController:
                 self.show_message("SGF导入成功", "info")
             else:
                 self.show_message("SGF导入失败", "error")
+
+    def toggle_analysis_mode(self):
+        """切换分析模式，并通知视图/棋盘刷新。"""
+        self.analysis_mode = not self.analysis_mode
+
+        # 如果 MainWindow 提供了钩子，就同步状态
+        if hasattr(self, "main_window") and hasattr(self.main_window, "set_analysis_mode"):
+            try:
+                self.main_window.set_analysis_mode(self.analysis_mode)
+            except Exception:
+                pass
+
+        # 尝试通知棋盘视图刷新（根据你项目里对象的实际名字做兼容）
+        for attr in ("board_view", "board_canvas", "board"):
+            obj = getattr(self, attr, None)
+            if obj is None:
+                continue
+            if hasattr(obj, "set_analysis_mode"):
+                try:
+                    obj.set_analysis_mode(self.analysis_mode)
+                except Exception:
+                    pass
+            if hasattr(obj, "redraw"):
+                try:
+                    obj.redraw()
+                except Exception:
+                    pass
+
+        # 也可在此处打印到状态栏或日志
+        print(f"[INFO] Analysis mode: {'ON' if self.analysis_mode else 'OFF'}")
